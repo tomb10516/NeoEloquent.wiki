@@ -1,30 +1,44 @@
 I'm having problems running the tests out of the box.  Here is a detailed transcript of me doing a fresh checkout of vinelab/NeoEloquent branch 1.2.5 and having the tests fail.
 
 > tomb@mint-dev ~/vinelab$
+
 > tomb@mint-dev ~/vinelab$ git clone git@github.com:Vinelab/NeoEloquent.git
+
 > Cloning into 'NeoEloquent'...
 > remote: Counting objects: 2307, done.
 > remote: Total 2307 (delta 0), reused 0 (delta 0), pack-reused 2307
 > Receiving objects: 100% (2307/2307), 609.18 KiB | 0 bytes/s, done.
 > Resolving deltas: 100% (1198/1198), done.
 > Checking connectivity... done.
+
 > tomb@mint-dev ~/vinelab$ cd NeoEloquent/
+
 > tomb@mint-dev (master) ~/vinelab/NeoEloquent$ git checkout 1.2.5
+
 > Branch 1.2.5 set up to track remote branch 1.2.5 from origin.
 > Switched to a new branch '1.2.5'
+
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ git pull
+
 > Already up-to-date.
+
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ php --version
+
 > PHP 5.5.9-1ubuntu4.9 (cli) (built: Apr 17 2015 11:44:57)
 > Copyright (c) 1997-2014 The PHP Group
 > Zend Engine v2.5.0, Copyright (c) 1998-2014 Zend Technologies
 >     with Zend OPcache v7.0.3, Copyright (c) 1999-2014, by Zend Technologies
+
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ phpunit --version
+
 > PHPUnit 3.7.28 by Sebastian Bergmann.
 
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ composer --version
+
 > Composer version 1.0-dev (943107cfe717a74aa791f57b87fa514c88582b0d) 2015-06-26 13:40:26
+
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ sudo composer update
+
 > Loading composer repositories with package information
 > Updating dependencies (including require-dev)
 >   - Installing vinelab/neo4jphp (v0.1.1)
@@ -123,14 +137,17 @@ I'm having problems running the tests out of the box.  Here is a detailed transc
 > Generating autoload files
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ sudo composer require symfony/config 
 
-> [.... repeated require for all suggested packages ...]
+[.... repeated require for all suggested packages, next composer update is after they have been installed ...]
 
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ sudo composer update
+
 > Loading composer repositories with package information
 > Updating dependencies (including require-dev)
 > Nothing to install or update
 > Generating autoload files
+
 > tomb@mint-dev (1.2.5) ~/vinelab/NeoEloquent$ phpunit
+
 > PHPUnit 4.2.6 by Sebastian Bergmann.
 
 > Configuration read from /home/tomb/vinelab/NeoEloquent/phpunit.xml
