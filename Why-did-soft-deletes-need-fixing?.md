@@ -13,7 +13,8 @@ The following is supposed to return all posts that have at least one soft deleta
 ```
         $posts = Post::has('commentDels')->get();
 ```
-With the old soft delete support this generated the Cyper: MATCH (post:`Post`), (post)-[rel_comment_del_commentdel:COMMENT_DEL]->(commentdel:`CommentDel`) WITH post, count(commentdel) AS commentdel_count WHERE commentdel_count >= 1 and commentdel.deleted_at is null RETURN post
+With the old soft delete support this generated the Cyper: 
+MATCH (post:`Post`), (post)-[rel_comment_del_commentdel:COMMENT_DEL]->(commentdel:`CommentDel`) WITH post, count(commentdel) AS commentdel_count WHERE commentdel_count >= 1 and commentdel.deleted_at is null RETURN post
 
 This contains an error: the WITH clauses do not pass the commentdel.deleted_at column, and the Cypher compiler gived an error when that column appears in a WHERE clause.
 
