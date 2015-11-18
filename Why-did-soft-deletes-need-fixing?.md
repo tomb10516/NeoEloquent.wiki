@@ -38,7 +38,7 @@ the new whereSoftDeleted() method adds a special kind of WHERE clause to the par
 
 MATCH (post:`Post`), (post)-[rel_comment_del_commentdel:COMMENT_DEL]->(commentdel:`CommentDel`) WITH commentdel.deleted_at AS commentdel_deleted_at, post, count(commentdel) AS commentdel_count WHERE commentdel_count >= 1 and commentdel_deleted_at IS NULL  RETURN post
 
-The other problem with the old soft delete system is that the SoftDeletingScope always creates the placeholder for the node from the nodes label, and the rest of the compiler sometimes creates the placeholder named after a relation rather than the node.  Without going in to a lot of detail, if node A has a relation called bs() with node B the NeoEloquent compiler would sometimes output Cypher like
+The other problem with the old soft delete system is that the SoftDeletingScope always creates the placeholder for the node from the node's label, and the rest of the compiler sometimes creates the placeholder named after a relation rather than the node.  Without going in to a lot of detail, if node A has a relation called bs() with node B the NeoEloquent compiler would sometimes output Cypher like
 
 MATCH (a:`A`), (a)-[rel_to_b:A_HAS_A_B]->(bs:`B`) WHERE b.deleted_at IS NULL RETURN a
 
